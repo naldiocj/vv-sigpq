@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkfrontends=self.webpackChunkfrontends||[]).push([[6878],{6878:(D,_,o)=>{o.r(_),o.d(_,{HistoricoModule:()=>d});var t=o(8741),E=o(4909),M=o(5645),a=o(1068),l=o(3091),s=o(3957);let d=(()=>{class n{}return n.\u0275fac=function(r){return new(r||n)},n.\u0275mod=s.oAB({type:n}),n.\u0275inj=s.cJS({imports:[a.u5,t.ez,M.JX,E.x,l.Z]}),n})()}}]);

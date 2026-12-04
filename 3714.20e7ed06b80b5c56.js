@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkfrontends=self.webpackChunkfrontends||[]).push([[3714],{6441:(u,a,o)=>{o.r(a),o.d(a,{RelatorioGeralModule:()=>d});var n=o(8741),r=o(1622),t=o(958),E=o(1068),M=o(3091),_=o(3957);let d=(()=>{class l{}return l.\u0275fac=function(s){return new(s||l)},l.\u0275mod=_.oAB({type:l}),l.\u0275inj=_.cJS({imports:[n.ez,E.u5,r.d,t.I,M.Z]}),l})()}}]);

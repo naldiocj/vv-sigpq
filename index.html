@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="pt-pt"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <!-- Google Maps API com carregamento assíncrono.
+         `loading=async` evita o aviso do Google ("has been loaded directly
+         without loading=async") e impede o carregamento bloqueante da API. -->
+    <script async="" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAmMknYr_dV-9JXNML8FWgfBsqQBGVpYQA&amp;libraries=places&amp;loading=async"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <title>Sistema Gestão de Recursos Humanos | V2</title>
+    <!--
+      O FontAwesome 6 (carregado em `scripts`) substitui cada
+      `<span class="fa ...">` por um `<svg>` + comentário. O Angular guarda a
+      referência ao `<span>` original e, ao recriar/remover o ícone (ex.: um
+      `*ngIf`), falha com `NotFoundError` e deixa os `<svg>` antigos no DOM —
+      daí o ícone "duplicado" antes do texto. Como os ícones do projecto são
+      renderizados por CSS (fontes), desactivamos a substituição automática.
+    -->
+    <script>
+      window.FontAwesomeConfig = { autoReplaceSvg: false };
+    </script>
+    <!-- <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> -->
+    <style>:root{--blue:#00336a;--indigo:#6610f2;--purple:#6f42c1;--pink:#e83e8c;--red:#dc3545;--orange:#fd7e14;--yellow:#ffc107;--green:#28a745;--teal:#20c997;--cyan:#17a2b8;--white:#fff;--gray:#6c757d;--gray-dark:#343a40;--primary:#01468f;--secondary:#6c757d;--success:#28a745;--info:#17a2b8;--warning:#ffc107;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--breakpoint-xs:0;--breakpoint-sm:576px;--breakpoint-md:768px;--breakpoint-lg:992px;--breakpoint-xl:1200px;--font-family-sans-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-family-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}*,::after,::before{box-sizing:border-box}html{font-family:sans-serif;line-height:1.15;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;font-weight:400;line-height:1.5;color:#212529;text-align:left;background-color:#fff}@-webkit-keyframes progress-bar-stripes{from{background-position:1rem 0}to{background-position:0 0}}@-webkit-keyframes spinner-border{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@-webkit-keyframes spinner-grow{0%{-webkit-transform:scale(0);transform:scale(0)}50%{opacity:1}}@media print{*,::after,::before{text-shadow:none!important;box-shadow:none!important}@page{size:a3}body{min-width:992px!important}}</style><link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/bootstrap.min.css"></noscript>
+    <style>@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}100%{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}</style><link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/font-awesome.min.css"></noscript>
+    <link rel="stylesheet" type="text/css" href="assets/css/select2.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/select2.min.css"></noscript>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap-datetimepicker.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/bootstrap-datetimepicker.min.css"></noscript>
+    <style>@import url('https://fonts.googleapis.com/css?family=Rubik:400,500,700');html{height:100%}body{font-family:'Rubik', sans-serif;font-size:0.875rem;color:#666;background-color:#fff;overflow-x:hidden;height:100%}.sidebar-overlay{display:none;position:fixed;z-index:90;height:100%;left:0;top:50px;width:100%;z-index:99;background-color:rgba(0, 0, 0, 0.6);overflow:hidden}</style><link rel="stylesheet" type="text/css" href="assets/css/style.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+
+    <!--[if lt IE 9]>
+      <script src="assets/js/html5shiv.min.js"></script>
+      <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+  <style>*{font-family:Poppins-Regular}@font-face{font-family:Poppins-Regular;src:url(Poppins-Regular.4b4ebe20759bdbf2.ttf)}@font-face{font-family:Poppins;src:url(Poppins-Regular.4b4ebe20759bdbf2.ttf)}:root{--bg-color:#041b4e;--bg-pacity:#041b4ef0;--bg-gradient:linear-gradient(to right, #041b43d4 10%, white);--opacity:rgba(1, 42, 112, .637);--txt-olor:#798eb3;--aux-bg-color:#659fdb;--new-shadow:2px 20px 20px rgba(0, 0, 0, .112);--shadow:3px 3px 15px -1px rgba(2, 52, 139, .2);--black:#000;--semi-black:#262625;--aux-black:#363739;--border:1px solid rgba(255, 255, 255, .106);--main-border:1px solid rgba(4, 27, 67, .514);--red:rgb(255, 0, 0);--tomato:tomato;--active:#22e77e;--white:#d3d0d0;--light-white:#f5f6fa;--second-shadow:0px 4px 4px rgba(0, 0, 0, .25);--color-incoming:#ebf3fe;--opacity-second:rgba(0, 0, 255, .059);--color-send:#f7f7f7;--lateral-color:#2d2525;--nav-color:#202020;--color-in:#6a5c58;--color-out:#443131;--gray-color:rgba(204, 204, 204, .093);--primary-color:#041B4E;--secondary-color:#ffff;--error-color:#D83131;--color-bar-collapse:rgba(4, 27, 78, .1);--blue:#6a0000;--indigo:#6e3dbd;--purple:#6f42c1;--pink:#e83e8c;--red:#dc3545;--orange:#fd7e14;--yellow:#ffc107;--green:#28a745;--teal:#20c997;--cyan:#17a2b8;--white:#fff;--gray:#6c757d;--gray-dark:#343a40;--primary:#01468f;--secondary:#6c757d;--success:#28a745;--info:#17a2b8;--warning:#ffc107;--danger:#dc3545;--light:#f8f9fa;--dark:#343a40;--breakpoint-xs:0;--breakpoint-sm:576px;--breakpoint-md:768px;--breakpoint-lg:992px;--breakpoint-xl:1200px;--font-family-sans-serif:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-family-monospace:SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace --blue: #123456;--indigo:#789012;--purple:#345678;--pink:#901234}:root{--swiper-theme-color:#007aff}:root{--swiper-navigation-size:44px}:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(fa-brands-400.86ee2658f0f3b5a5.woff2) format("woff2"),url(fa-brands-400.8eaf0c8893de015e.ttf) format("truetype")}:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:block;src:url(fa-regular-400.849b82e233cfe2f9.woff2) format("woff2"),url(fa-regular-400.bd1cf947e4932a4d.ttf) format("truetype")}:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(fa-solid-900.ee6983981ffcbb41.woff2) format("woff2"),url(fa-solid-900.7a5aa5abd625137f.ttf) format("truetype")}</style><link rel="stylesheet" href="styles.f081a79e4b936eae.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.f081a79e4b936eae.css"></noscript></head>
+
+  <body class="mini-sidebar expand-menu">
+    <app-root></app-root>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <!-- <script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script> -->
+
+    <!-- <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script> -->
+
+    <!-- <script src="../node_modules/jquery/dist/jquery.min.js"></script> -->
+
+    <!-- JQuery min js -->
+    <!-- <script src="pk/jquery.min.js"></script> -->
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="assets/js/moment.min.js"></script>
+    <script src="assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  <script src="runtime.79c271806dbd0d3e.js" type="module"></script><script src="polyfills.71ea30a7a5cb3ca8.js" type="module"></script><script src="scripts.ba9d9aa9f8780bbb.js" defer></script><script src="main.3844815de3343c2d.js" type="module"></script>
+
+</body></html>
